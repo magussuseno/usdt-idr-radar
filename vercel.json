@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
+  "functions": {
+    "api/triv.js": { "maxDuration": 25 },
+    "api/prices.js": { "maxDuration": 15 }
+  }
+}

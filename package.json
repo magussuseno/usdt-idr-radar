@@ -1,0 +1,15 @@
+{
+  "name": "usdt-idr-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Radar harga USDT/IDR real-time: Indodax, Tokocrypto, Bittime, Triv. Tanpa simulasi.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node scripts/check-sources.js",
+    "dev": "node scripts/dev-server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

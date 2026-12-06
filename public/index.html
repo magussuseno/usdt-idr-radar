@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar USDT/IDR — harga langsung 4 bursa</title>
+<meta name="description" content="Bandingkan harga USDT/IDR di Indodax, Tokocrypto, Bittime, dan Triv secara langsung. Tanpa simulasi.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f6fb;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e5e9f2;--soft:#f1f4fa;
+  --buy:#047857;--buy-bg:#d1fae5;--sell:#1d4ed8;--sell-bg:#dbeafe;
+  --up:#047857;--down:#b91c1c;--warn:#b45309;--accent:#10b981;--shadow:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220;--card:#131c2e;--ink:#e8edf7;--mute:#93a1b8;--line:#223049;--soft:#192438;
+  --buy:#6ee7b7;--buy-bg:#064e3b;--sell:#93c5fd;--sell-bg:#1e3a8a;
+  --up:#6ee7b7;--down:#fca5a5;--warn:#fbbf24;--shadow:none;
+}
+@media (prefers-color-scheme:dark){
+  :root[data-theme="auto"]{
+    --bg:#0b1220;--card:#131c2e;--ink:#e8edf7;--mute:#93a1b8;--line:#223049;--soft:#192438;
+    --buy:#6ee7b7;--buy-bg:#064e3b;--sell:#93c5fd;--sell-bg:#1e3a8a;
+    --up:#6ee7b7;--down:#fca5a5;--warn:#fbbf24;--shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 14px}
+h1{font-size:20px;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:1px}
+.tools{display:flex;gap:8px}
+.ibtn{border:1px solid var(--line);background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:12px;font-size:17px;cursor:pointer;display:grid;place-items:center}
+.ibtn:active{transform:scale(.96)}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:-4px 2px 12px;flex-wrap:wrap}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:p 2s infinite}
+.pulse.off{background:#94a3b8;animation:none}
+@keyframes p{70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.hero{margin-bottom:14px;background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(59,130,246,.10)),var(--card)}
+.hero .lbl{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.hero .route{font-size:17px;font-weight:650;margin:6px 0 2px}
+.hero .route b.b{color:var(--buy)}.hero .route b.s{color:var(--sell)}
+.hero .gap{font-size:13px;color:var(--mute)}
+.hero .net{font-size:28px;font-weight:750;letter-spacing:-.02em;margin-top:8px}
+.pos{color:var(--up)}.neg{color:var(--down)}
+.hero .hint{font-size:12.5px;color:var(--mute);margin-top:2px}
+.sec{font-size:13px;font-weight:650;color:var(--mute);margin:18px 4px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.sec span{font-weight:500;font-size:12px}
+.list{display:grid;gap:10px}
+.ex{padding:14px 16px}
+.ex .top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:#94a3b8;flex:none}
+.dot.ok{background:#10b981}.dot.err{background:#ef4444}.dot.old{background:#f59e0b}
+.ex .nm{font-weight:700;font-size:16px}
+.tag{font-size:11px;font-weight:650;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.tag.b{background:var(--buy-bg);color:var(--buy)}.tag.s{background:var(--sell-bg);color:var(--sell)}
+.tag.k{background:var(--soft);color:var(--mute);font-weight:550}
+.ex .tags{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pr>div{background:var(--soft);border-radius:12px;padding:9px 12px}
+.pr .k{font-size:12px;color:var(--mute)}
+.pr .v{font-size:21px;font-weight:720;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pr .best-b{outline:2px solid var(--buy);background:var(--buy-bg)}
+.pr .best-s{outline:2px solid var(--sell);background:var(--sell-bg)}
+.ex .ft{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:9px;font-variant-numeric:tabular-nums}
+.ex.na{opacity:.8}
+.ex.na .msg{font-size:14px;color:var(--mute)}
+.ex.na .msg b{color:var(--down)}
+.sk{height:74px;border-radius:12px;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sk 1.3s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+.field{position:relative}
+.field .pre{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:600}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px}
+input.money{padding-left:42px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.quick{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+.res{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.res .l{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+.res .l b{color:var(--ink);font-weight:650;text-align:right}
+.res .big{font-size:15px;color:var(--ink);font-weight:650;margin-top:4px}
+.res .big b{font-size:22px;letter-spacing:-.02em}
+details{margin-top:12px}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);padding:6px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.fees{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;align-items:center;font-size:13px;margin-top:6px}
+.fees .h{color:var(--mute);font-weight:600;font-size:12px}
+.fees input{padding:8px 10px;min-height:38px;font-size:14px;text-align:right}
+.fees .n{font-weight:650}
+.fnote{font-size:12px;color:var(--mute);margin:8px 0 0}
+.link{background:none;border:0;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;padding:6px 0;font-weight:600}
+.note{font-size:12.5px;color:var(--mute);margin-top:18px;display:grid;gap:6px;padding:0 4px}
+.note b{color:var(--ink)}
+footer{margin-top:14px;font-size:12px;color:var(--mute);padding:0 4px}
+footer a{color:inherit}
+@media (min-width:520px){.pr .v{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Radar USDT/IDR<small>Harga langsung dari bursa · tanpa simulasi</small></h1>
+    <div class="tools">
+      <button class="ibtn" id="refresh" title="Segarkan sekarang" aria-label="Segarkan sekarang">↻</button>
+      <button class="ibtn" id="theme" title="Ganti tema" aria-label="Ganti tema">◐</button>
+    </div>
+  </header>
+  <div class="status"><span class="pulse off" id="pulse"></span><span id="upd">Memuat harga…</span></div>
+
+  <section class="card hero" id="hero" aria-live="polite"><div class="sk"></div></section>
+
+  <div class="sec">Harga per bursa <span>diurutkan dari beli termurah</span></div>
+  <section class="list" id="list"><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div><div class="card sk"></div></section>
+
+  <div class="sec">Kalkulator untung-rugi</div>
+  <section class="card" id="calc">
+    <label for="modal">Modal</label>
+    <div class="field"><span class="pre">Rp</span><input class="money" id="modal" inputmode="numeric" autocomplete="off" value="10.000.000"></div>
+    <div class="quick">
+      <button class="chip" data-m="1000000">1 jt</button><button class="chip" data-m="10000000">10 jt</button>
+      <button class="chip" data-m="50000000">50 jt</button><button class="chip" data-m="100000000">100 jt</button>
+    </div>
+    <div class="row2">
+      <div><label for="from">Beli di</label><select id="from"></select></div>
+      <div><label for="to">Jual di</label><select id="to"></select></div>
+    </div>
+    <div class="res" id="res"></div>
+    <details>
+      <summary>Atur biaya transaksi (%)</summary>
+      <div class="fees" id="fees"></div>
+      <p class="fnote">Bisa diubah. Default = biaya taker resmi (sudah termasuk pajak PPh 0,21% saat jual dan biaya bursa). Triv: transaksi Spot tanpa biaya, tetapi harganya sudah memuat selisih beli-jual yang lebar; PPh 0,21% saat jual. Biaya bisa berbeda bila Anda punya level VIP/promo.</p>
+      <button class="link" id="resetFees">Kembalikan ke default</button>
+    </details>
+  </section>
+
+  <div class="note">
+    <div><b>Hanya informasi, bukan saran keuangan.</b> Harga bisa berubah kapan saja dan bisa berbeda saat order Anda tereksekusi (slippage, jumlah di order book terbatas).</div>
+    <div><b>Belum termasuk</b> biaya tarik/kirim USDT antarbursa (biaya jaringan), biaya tarik rupiah, dan waktu transfer. Perpindahan antarbursa <b>tidak instan</b>; harga bisa bergeser selama menunggu.</div>
+    <div>Beli = harga yang Anda bayar (ask). Jual = harga yang Anda terima (bid). Triv adalah broker dengan harga instan, bukan order book.</div>
+  </div>
+  <footer>Sumber: API publik Indodax, Tokocrypto, Bittime, dan data live publik Triv. Diambil lewat server, diperbarui otomatis tiap ±10 detik. · <a href="https://github.com/magussuseno/usdt-idr-radar" target="_blank" rel="noopener">Kode sumber</a></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var IDS=['indodax','tokocrypto','bittime','triv'];
+var NAMES={indodax:'Indodax',tokocrypto:'Tokocrypto',bittime:'Bittime',triv:'Triv'};
+// Biaya taker resmi (%), pasar IDR. [beli, jual]. Sumber: halaman biaya resmi tiap bursa (lihat README).
+var DEF_FEES={indodax:[0.2111,0.4211],tokocrypto:[0.2222,0.4322],bittime:[0.21,0.42],triv:[0,0.21]};
+var MAX_AGE={indodax:45000,tokocrypto:45000,bittime:45000,triv:90000};
+var POLL=10000;
+
+var state={data:{},lastTry:{}}; // data[id] = hasil terakhir dari server (ok/error)
+var $=function(i){return document.getElementById(i)};
+var fmt=new Intl.NumberFormat('id-ID');
+var timeFmt=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function rp(n){return 'Rp'+fmt.format(Math.round(n))}
+function rpd(n,d){return 'Rp'+new Intl.NumberFormat('id-ID',{maximumFractionDigits:d,minimumFractionDigits:d}).format(n)}
+function pct(n,d){return new Intl.NumberFormat('id-ID',{maximumFractionDigits:d==null?2:d,minimumFractionDigits:d==null?2:d}).format(n)+'%'}
+function wib(t){return timeFmt.format(new Date(t)).replace(/\./g,':')+' WIB'}
+function sgn(n){return n>0?'+':(n<0?'−':'')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ---------- pengaturan tersimpan ---------- */
+var store={get:function(k,d){try{var v=localStorage.getItem('radar.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem('radar.'+k,JSON.stringify(v))}catch(e){}}};
+var settings={modal:store.get('modal',10000000),fees:store.get('fees',null)||JSON.parse(JSON.stringify(DEF_FEES)),from:store.get('from','auto'),to:store.get('to','auto')};
+IDS.forEach(function(id){if(!settings.fees[id])settings.fees[id]=DEF_FEES[id].slice()});
+
+/* ---------- tema ---------- */
+var theme=store.get('theme','auto');
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);document.querySelector('meta[name=theme-color]').setAttribute('content',(theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'#0b1220':'#f4f6fb')}
+$('theme').onclick=function(){var dark=document.documentElement.getAttribute('data-theme')==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);theme=dark?'light':'dark';store.set('theme',theme);applyTheme()};
+applyTheme();
+
+/* ---------- ambil data ---------- */
+var inflight={};
+function load(url,key){
+  if(inflight[key])return inflight[key];
+  var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},28000);
+  inflight[key]=fetch(url,{cache:'no-store',signal:ctl.signal}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){
+    j.sources.forEach(function(s){state.data[s.id]=s;});
+  }).catch(function(e){
+    var ids=key==='triv'?['triv']:['indodax','tokocrypto','bittime'];
+    var msg=e&&e.name==='AbortError'?'Waktu habis (timeout)':(e&&e.message)||'Gagal menghubungi server';
+    ids.forEach(function(id){state.data[id]={id:id,name:NAMES[id],status:'error',error:'Server tidak merespons: '+msg,errorAt:Date.now()}});
+  }).then(function(){clearTimeout(t);inflight[key]=null;render()});
+  return inflight[key];
+}
+function tick(force){
+  if(document.hidden&&!force)return;
+  load('/api/prices','prices');load('/api/triv','triv');
+}
+$('refresh').onclick=function(){tick(true)};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick(true)});
+setInterval(function(){tick(false)},POLL);
+
+/* ---------- logika ---------- */
+function live(id){ // sumber yang valid & tidak basi
+  var s=state.data[id];
+  if(!s||s.status!=='ok')return null;
+  if(Date.now()-s.fetchedAt>MAX_AGE[id])return null;
+  return s;
+}
+function calc(fromId,toId,modal){
+  var a=live(fromId),b=live(toId);
+  if(!a||!b||fromId===toId)return null;
+  var fb=(+settings.fees[fromId][0]||0)/100,fs=(+settings.fees[toId][1]||0)/100;
+  var usdt=modal*(1-fb)/a.ask;
+  var out=usdt*b.bid*(1-fs);
+  return{usdt:usdt,out:out,profit:out-modal,pct:(out-modal)/modal*100,gross:b.bid-a.ask,grossPct:(b.bid-a.ask)/a.ask*100,a:a,b:b};
+}
+function bestPair(modal){
+  var best=null;
+  IDS.forEach(function(f){IDS.forEach(function(t){
+    if(f===t)return;var r=calc(f,t,modal);if(!r)return;
+    if(!best||r.profit>best.r.profit)best={f:f,t:t,r:r};
+  })});
+  return best;
+}
+
+/* ---------- tampilan ---------- */
+function render(){
+  var modal=settings.modal>0?settings.modal:10000000;
+  var okIds=IDS.filter(function(i){return live(i)});
+  var loaded=IDS.filter(function(i){return state.data[i]});
+
+  // status atas
+  var lastOk=0;IDS.forEach(function(i){var s=state.data[i];if(s&&s.status==='ok'&&s.fetchedAt>lastOk)lastOk=s.fetchedAt});
+  $('pulse').className='pulse'+(okIds.length?'':' off');
+  $('upd').textContent=lastOk?('Diperbarui '+wib(lastOk)+' · '+okIds.length+' dari 4 sumber aktif'):(loaded.length?'Belum ada sumber yang tersedia':'Memuat harga…');
+
+  // daftar bursa
+  var minAsk=Infinity,maxBid=-Infinity;
+  okIds.forEach(function(i){var s=live(i);if(s.ask<minAsk)minAsk=s.ask;if(s.bid>maxBid)maxBid=s.bid});
+  var order=IDS.slice().sort(function(a,b){
+    var sa=live(a),sb=live(b);
+    if(sa&&sb)return sa.ask-sb.ask;if(sa)return -1;if(sb)return 1;
+    return IDS.indexOf(a)-IDS.indexOf(b);
+  });
+  var html='';
+  order.forEach(function(id){
+    var s=state.data[id],L=live(id);
+    if(!s){html+='<div class="card ex"><div class="top"><span class="dot"></span><span class="nm">'+NAMES[id]+'</span></div><div class="sk"></div></div>';return}
+    if(!L){
+      var why=s.status==='ok'?'Data sudah lama (terakhir '+wib(s.fetchedAt)+')':esc(s.error||'Galat');
+      var when=s.status==='ok'?s.fetchedAt:s.errorAt;
+      html+='<div class="card ex na"><div class="top"><span class="dot err"></span><span class="nm">'+NAMES[id]+'</span><div class="tags"><span class="tag k">tidak tersedia</span></div></div>'+
+        '<div class="msg"><b>Tidak tersedia.</b> '+why+(s.status==='ok'?'':' · '+wib(when))+'</div></div>';
+      return;
+    }
+    var isB=L.ask===minAsk&&okIds.length>1,isS=L.bid===maxBid&&okIds.length>1;
+    var sp=L.ask-L.bid,spp=sp/L.ask*100;
+    html+='<div class="card ex"><div class="top"><span class="dot ok"></span><span class="nm">'+L.name+'</span><div class="tags">'+
+      (L.kind==='broker'?'<span class="tag k">broker</span>':'')+
+      (isB?'<span class="tag b">Beli termurah</span>':'')+(isS?'<span class="tag s">Jual tertinggi</span>':'')+'</div></div>'+
+      '<div class="pr"><div class="'+(isB?'best-b':'')+'"><div class="k">Beli (Anda bayar)</div><div class="v">'+rp(L.ask)+'</div></div>'+
+      '<div class="'+(isS?'best-s':'')+'"><div class="k">Jual (Anda terima)</div><div class="v">'+rp(L.bid)+'</div></div></div>'+
+      '<div class="ft">'+(L.last?'<span>Terakhir '+rp(L.last)+'</span>':'')+'<span>Selisih '+rp(sp)+' ('+pct(spp,2)+')</span><span>'+wib(L.fetchedAt).replace(' WIB','')+'</span></div></div>';
+  });
+  $('list').innerHTML=html;
+
+  // opsi pilihan bursa
+  fillSelects(okIds);
+
+  // pasangan yang dipilih
+  var best=bestPair(modal);
+  var f=settings.from==='auto'?(best&&best.f):settings.from;
+  var t=settings.to==='auto'?(best&&best.t):settings.to;
+  if(settings.from==='auto'&&settings.to!=='auto'&&best){f=bestFrom(t,modal)||f}
+  if(settings.to==='auto'&&settings.from!=='auto'&&best){t=bestTo(f,modal)||t}
+
+  var r=f&&t?calc(f,t,modal):null;
+  renderHero(best,modal);
+  renderRes(f,t,r,modal);
+}
+function bestFrom(t,m){var b=null;IDS.forEach(function(f){var r=calc(f,t,m);if(r&&(!b||r.profit>b.p))b={f:f,p:r.profit}});return b&&b.f}
+function bestTo(f,m){var b=null;IDS.forEach(function(t){var r=calc(f,t,m);if(r&&(!b||r.profit>b.p))b={t:t,p:r.profit}});return b&&b.t}
+
+function renderHero(best,modal){
+  var el=$('hero');
+  if(!best){
+    var any=IDS.some(function(i){return state.data[i]});
+    el.innerHTML='<div class="lbl">Peluang terbaik</div><div class="route">'+(any?'Perlu minimal 2 sumber aktif untuk membandingkan.':'Memuat…')+'</div>';
+    return;
+  }
+  var r=best.r,cls=r.profit>=0?'pos':'neg';
+  el.innerHTML='<div class="lbl">Peluang terbaik saat ini</div>'+
+    '<div class="route">Beli di <b class="b">'+NAMES[best.f]+'</b> → jual di <b class="s">'+NAMES[best.t]+'</b></div>'+
+    '<div class="gap">Selisih kotor '+sgn(r.gross)+rp(Math.abs(r.gross))+' per USDT ('+sgn(r.grossPct)+pct(Math.abs(r.grossPct),2)+')</div>'+
+    '<div class="net '+cls+'">'+sgn(r.profit)+rp(Math.abs(r.profit))+' <span style="font-size:15px;font-weight:600">('+sgn(r.pct)+pct(Math.abs(r.pct),2)+')</span></div>'+
+    '<div class="hint">Perkiraan '+(r.profit>=0?'untung':'rugi')+' bersih dari modal '+rp(modal)+' setelah biaya transaksi. '+(r.profit<0?'Saat ini belum ada pasangan yang menguntungkan.':'')+'</div>';
+}
+function renderRes(f,t,r,modal){
+  var el=$('res');
+  if(!f||!t||f===t||!r){
+    var why=f===t&&f?'Pilih dua bursa yang berbeda.':'Menunggu harga dari dua bursa yang aktif…';
+    el.innerHTML='<div class="l"><span>'+why+'</span></div>';return;
+  }
+  var cls=r.profit>=0?'pos':'neg';
+  el.innerHTML=
+    '<div class="l"><span>Beli di '+NAMES[f]+' @ '+rp(r.a.ask)+'</span><b>'+rpd(r.usdt,2).replace('Rp','')+' USDT</b></div>'+
+    '<div class="l"><span>Jual di '+NAMES[t]+' @ '+rp(r.b.bid)+'</span><b>'+rp(r.out)+'</b></div>'+
+    '<div class="l"><span>Selisih harga kotor</span><b>'+sgn(r.gross)+rp(Math.abs(r.gross))+' ('+sgn(r.grossPct)+pct(Math.abs(r.grossPct),2)+')</b></div>'+
+    '<div class="l big"><span>'+(r.profit>=0?'Untung':'Rugi')+' bersih</span><b class="'+cls+'">'+sgn(r.profit)+rp(Math.abs(r.profit))+' ('+sgn(r.pct)+pct(Math.abs(r.pct),2)+')</b></div>';
+}
+
+var lastSel='';
+function fillSelects(okIds){
+  var key=okIds.join(',')+'|'+settings.from+'|'+settings.to;
+  if(key===lastSel)return;lastSel=key;
+  function opts(sel,cur){
+    var h='<option value="auto">Otomatis</option>';
+    IDS.forEach(function(i){h+='<option value="'+i+'"'+(okIds.indexOf(i)<0?' disabled':'')+'>'+NAMES[i]+(okIds.indexOf(i)<0?' (tidak tersedia)':'')+'</option>'});
+    sel.innerHTML=h;sel.value=cur;
+    if(sel.value!==cur){sel.value='auto'}
+  }
+  opts($('from'),settings.from);opts($('to'),settings.to);
+}
+$('from').onchange=function(){settings.from=this.value;store.set('from',settings.from);lastSel='';render()};
+$('to').onchange=function(){settings.to=this.value;store.set('to',settings.to);lastSel='';render()};
+
+/* modal */
+var mi=$('modal');
+function setModal(v,keepText){settings.modal=v;store.set('modal',v);if(!keepText)mi.value=v?fmt.format(v):'';render()}
+mi.addEventListener('input',function(){
+  var d=this.value.replace(/\D/g,'').slice(0,13),v=d?parseInt(d,10):0;
+  this.value=d?fmt.format(v):'';setModal(v,true);
+});
+mi.addEventListener('focus',function(){var el=this;setTimeout(function(){el.select()},0)});
+document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){setModal(+c.getAttribute('data-m'))}});
+mi.value=fmt.format(settings.modal);
+
+/* biaya */
+function buildFees(){
+  var h='<div class="h">Bursa</div><div class="h" style="text-align:right">Beli %</div><div class="h" style="text-align:right">Jual %</div>';
+  IDS.forEach(function(i){
+    h+='<div class="n">'+NAMES[i]+'</div>'+
+      '<input inputmode="decimal" data-id="'+i+'" data-k="0" value="'+String(settings.fees[i][0]).replace('.',',')+'" aria-label="Biaya beli '+NAMES[i]+'">'+
+      '<input inputmode="decimal" data-id="'+i+'" data-k="1" value="'+String(settings.fees[i][1]).replace('.',',')+'" aria-label="Biaya jual '+NAMES[i]+'">';
+  });
+  $('fees').innerHTML=h;
+}
+$('fees').addEventListener('input',function(e){
+  var el=e.target;if(!el.dataset||!el.dataset.id)return;
+  var v=parseFloat(el.value.replace(',','.'));if(!isFinite(v)||v<0)v=0;if(v>10)v=10;
+  settings.fees[el.dataset.id][+el.dataset.k]=v;store.set('fees',settings.fees);render();
+});
+$('resetFees').onclick=function(){settings.fees=JSON.parse(JSON.stringify(DEF_FEES));store.set('fees',settings.fees);buildFees();render()};
+buildFees();
+
+render();
+tick(true);
+// perbarui detik "umur data" & status basi tanpa menunggu server
+setInterval(render,5000);
+})();
+</script>
+</body>
+</html>
